@@ -1,9 +1,17 @@
-import { FaBriefcase, FaTrophy, FaRocket } from 'react-icons/fa';
+import { FaBriefcase, FaRocket, FaUniversity } from 'react-icons/fa';
 
 export default function Experience() {
   const timeline = [
     {
-      title: "Co-Founder & Developer @ HomeLink NG LTD",
+      title: "Software Engineering Lead @ Cosmopolitan University Abuja",
+      type: "Full-Time Role",
+      date: "Present",
+      description: "Grew from Intern to NYSC Corps Member to full staff, now leading software engineering efforts at the university — architecting and maintaining internal systems that streamline administrative operations.",
+      icon: <FaUniversity className="text-white text-xl" />,
+      color: "bg-emerald-500"
+    },
+    {
+      title: "Founder & Developer @ HomeLink NG LTD",
       type: "Startup Experience",
       date: "Present",
       description: "Spearheading the technical strategy and development for HomeLink's PropTech ecosystem, overseeing architecture from marketplace applications to scalable admin dashboards.",
@@ -17,14 +25,6 @@ export default function Experience() {
       description: "Collaborating with clients across diverse sectors to design, build, and deploy remote systems, landing pages, and complex backend APIs using modern JavaScript/PHP stacks.",
       icon: <FaBriefcase className="text-white text-xl" />,
       color: "bg-accent"
-    },
-    {
-      title: "Creativity & Innovation Challenge",
-      type: "Achievement - Dono-Health",
-      date: "Recent",
-      description: "Successfully navigated complex problem-solving scenarios, demonstrating agility and architectural thinking within competitive tech hackathons and innovation programs.",
-      icon: <FaTrophy className="text-white text-xl" />,
-      color: "bg-purple-500"
     }
   ];
 

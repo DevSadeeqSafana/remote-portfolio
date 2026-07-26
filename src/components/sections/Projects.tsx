@@ -36,6 +36,40 @@ export default function Projects() {
     }
   ];
 
+  // TODO: replace placeholder descriptions/tech with real details.
+  const otherProjects = [
+    {
+      title: "Cosmopolitan University Abuja",
+      description: "Official website for Cosmopolitan University Abuja.",
+      tech: ["Web Development"],
+      liveLink: "https://www.cosmopolitan.edu.ng",
+    },
+    {
+      title: "Yimza Consult",
+      description: "Website for Yimza Consult.",
+      tech: ["Web Development"],
+      liveLink: "https://www.yimzaconsult.com.ng",
+    },
+    {
+      title: "SSENG",
+      description: "Website project (SSENG).",
+      tech: ["Web Development"],
+      liveLink: "https://ssengwebsite.vercel.app",
+    },
+    {
+      title: "GLU",
+      description: "Official website for GLU.",
+      tech: ["Web Development"],
+      liveLink: "https://glu.edu.ng",
+    },
+    {
+      title: "Tripple AM",
+      description: "Website project (Tripple AM).",
+      tech: ["Web Development"],
+      liveLink: "https://tripple-am.vercel.app",
+    },
+  ];
+
   return (
     <section id="projects" className="w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-24 mx-auto">
       <div className="flex flex-col items-center mb-16 relative">
@@ -131,6 +165,62 @@ export default function Projects() {
             </div>
           </div>
         ))}
+      </div>
+
+      {/* Other Notable Work */}
+      <div className="mt-24">
+        <h3 className="text-2xl font-heading font-bold text-white text-center mb-10">
+          Other Notable <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-500 to-accent">Work</span>
+        </h3>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {otherProjects.map((project, index) => (
+            <div
+              key={index}
+              className="glass-card rounded-xl overflow-hidden group flex flex-col hover:-translate-y-1 transition-transform duration-300"
+            >
+              <div className="w-full h-32 relative bg-slate-900 border-b border-slate-800 overflow-hidden">
+                <iframe
+                  src={project.liveLink}
+                  className="w-full h-full border-none opacity-60 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
+                  title={`${project.title} Preview`}
+                  loading="lazy"
+                />
+                <a
+                  href={project.liveLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute inset-0 z-10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-slate-950/40 backdrop-blur-sm cursor-pointer"
+                >
+                  <span className="text-white text-sm font-semibold flex items-center gap-2">
+                    Visit Site <FaExternalLinkAlt />
+                  </span>
+                </a>
+              </div>
+
+              <div className="p-5 flex flex-col flex-1">
+                <h4 className="text-lg font-heading font-semibold text-white">{project.title}</h4>
+                <p className="mt-2 text-sm text-slate-400 leading-relaxed flex-1">{project.description}</p>
+
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {project.tech.map((t, idx) => (
+                    <span key={idx} className="font-mono text-[11px] text-slate-400 bg-slate-900 px-2.5 py-1 rounded-full border border-slate-800">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                <Link
+                  href={project.liveLink}
+                  target="_blank"
+                  className="mt-4 inline-flex items-center gap-2 text-sm text-primary-500 hover:text-accent transition-colors font-medium"
+                >
+                  Visit Site <FaExternalLinkAlt className="text-xs" />
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

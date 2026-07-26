@@ -50,6 +50,7 @@ export default function Hero() {
               src="/images/profile.jpeg"
               alt="Sadeeq S Ibraheem"
               fill
+              sizes="(min-width: 1024px) 384px, (min-width: 768px) 320px, 256px"
               className="object-cover relative z-10 transition-transform duration-500 hover:scale-105"
               priority
             />

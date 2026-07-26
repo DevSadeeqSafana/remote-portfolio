@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
@@ -15,6 +15,10 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   title: "Sadeeq S Ibraheem | Full Stack Developer",
   description: "Personal portfolio of Sadeeq S Ibraheem, a remote Full Stack Developer specializing in real-world problem-solving, React, Node.js, and scaling web apps.",
+};
+
+export const viewport: Viewport = {
+  colorScheme: "dark",
 };
 
 export default function RootLayout({

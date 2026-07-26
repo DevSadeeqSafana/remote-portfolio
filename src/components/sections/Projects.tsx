@@ -102,13 +102,17 @@ export default function Projects() {
               
               {/* Live Preview Iframe */}
               <div className={`w-full flex-1 relative ${project.imagePlaceholder}`}>
-                <iframe 
-                  src={project.liveLink} 
-                  className="w-full h-full border-none opacity-60 group-hover:opacity-100 transition-opacity duration-700" 
+                <iframe
+                  src={project.liveLink}
+                  className="w-full h-full border-none opacity-60 group-hover:opacity-90 transition-opacity duration-700"
                   title={`${project.title} Live Preview`}
                   loading="lazy"
                 />
-                
+
+                {/* Constant dark scrim so bright embedded sites don't flash too
+                    harshly, especially on mobile where :hover can get "stuck" after a tap */}
+                <div className="absolute inset-0 bg-slate-950/20 mix-blend-multiply pointer-events-none"></div>
+
                 {/* Interactive Overlay to prevent scroll trapping and provide direct link */}
                 <a 
                   href={project.liveLink} 
@@ -182,10 +186,11 @@ export default function Projects() {
               <div className="w-full h-32 relative bg-slate-900 border-b border-slate-800 overflow-hidden">
                 <iframe
                   src={project.liveLink}
-                  className="w-full h-full border-none opacity-60 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
+                  className="w-full h-full border-none opacity-60 group-hover:opacity-90 transition-opacity duration-700 pointer-events-none"
                   title={`${project.title} Preview`}
                   loading="lazy"
                 />
+                <div className="absolute inset-0 bg-slate-950/20 mix-blend-multiply pointer-events-none"></div>
                 <a
                   href={project.liveLink}
                   target="_blank"
